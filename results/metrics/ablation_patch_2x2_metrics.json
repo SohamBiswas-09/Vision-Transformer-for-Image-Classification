@@ -1,0 +1,239 @@
+{
+  "experiment_name": "ablation_patch_2x2",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "parameters": {
+    "total_params": 1242442,
+    "trainable_params": 1242442
+  },
+  "checkpoint_size_mb": 4.7668,
+  "inference_latency": {
+    "batch_latency_ms": 11.057,
+    "per_image_latency_ms": 0.6911,
+    "latency_batch_size": 16
+  },
+  "training": {
+    "epochs_ran": 10,
+    "best_epoch": 10,
+    "best_val_acc": 0.7198,
+    "best_val_loss": 1.1287,
+    "training_time_sec": 709.17
+  },
+  "test_metrics": {
+    "accuracy": 0.7127,
+    "precision_macro": 0.7114,
+    "recall_macro": 0.7127,
+    "macro_f1": 0.708,
+    "per_class_accuracy": {
+      "airplane": 0.706,
+      "automobile": 0.864,
+      "bird": 0.505,
+      "cat": 0.475,
+      "deer": 0.624,
+      "dog": 0.677,
+      "frog": 0.852,
+      "horse": 0.788,
+      "ship": 0.811,
+      "truck": 0.825
+    },
+    "per_class_report": {
+      "airplane": {
+        "accuracy": 0.706,
+        "precision": 0.7308,
+        "recall": 0.706,
+        "f1": 0.7182,
+        "support": 1000
+      },
+      "automobile": {
+        "accuracy": 0.864,
+        "precision": 0.7735,
+        "recall": 0.864,
+        "f1": 0.8162,
+        "support": 1000
+      },
+      "bird": {
+        "accuracy": 0.505,
+        "precision": 0.7053,
+        "recall": 0.505,
+        "f1": 0.5886,
+        "support": 1000
+      },
+      "cat": {
+        "accuracy": 0.475,
+        "precision": 0.5772,
+        "recall": 0.475,
+        "f1": 0.5211,
+        "support": 1000
+      },
+      "deer": {
+        "accuracy": 0.624,
+        "precision": 0.7239,
+        "recall": 0.624,
+        "f1": 0.6702,
+        "support": 1000
+      },
+      "dog": {
+        "accuracy": 0.677,
+        "precision": 0.5872,
+        "recall": 0.677,
+        "f1": 0.6289,
+        "support": 1000
+      },
+      "frog": {
+        "accuracy": 0.852,
+        "precision": 0.7288,
+        "recall": 0.852,
+        "f1": 0.7856,
+        "support": 1000
+      },
+      "horse": {
+        "accuracy": 0.788,
+        "precision": 0.7023,
+        "recall": 0.788,
+        "f1": 0.7427,
+        "support": 1000
+      },
+      "ship": {
+        "accuracy": 0.811,
+        "precision": 0.8378,
+        "recall": 0.811,
+        "f1": 0.8242,
+        "support": 1000
+      },
+      "truck": {
+        "accuracy": 0.825,
+        "precision": 0.7473,
+        "recall": 0.825,
+        "f1": 0.7842,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        706,
+        54,
+        36,
+        14,
+        7,
+        9,
+        14,
+        25,
+        76,
+        59
+      ],
+      [
+        25,
+        864,
+        2,
+        6,
+        2,
+        2,
+        3,
+        6,
+        7,
+        83
+      ],
+      [
+        89,
+        13,
+        505,
+        52,
+        93,
+        81,
+        99,
+        44,
+        14,
+        10
+      ],
+      [
+        12,
+        17,
+        39,
+        475,
+        41,
+        232,
+        93,
+        46,
+        16,
+        29
+      ],
+      [
+        14,
+        3,
+        67,
+        46,
+        624,
+        43,
+        60,
+        130,
+        9,
+        4
+      ],
+      [
+        14,
+        9,
+        27,
+        132,
+        28,
+        677,
+        29,
+        61,
+        6,
+        17
+      ],
+      [
+        7,
+        4,
+        22,
+        47,
+        32,
+        21,
+        852,
+        4,
+        5,
+        6
+      ],
+      [
+        19,
+        6,
+        12,
+        24,
+        32,
+        78,
+        7,
+        788,
+        5,
+        29
+      ],
+      [
+        58,
+        52,
+        3,
+        17,
+        2,
+        4,
+        5,
+        6,
+        811,
+        42
+      ],
+      [
+        22,
+        95,
+        3,
+        10,
+        1,
+        6,
+        7,
+        12,
+        19,
+        825
+      ]
+    ],
+    "loss": 1.1338
+  },
+  "metadata": {
+    "patch_size": 2,
+    "num_patches": 256
+  }
+}

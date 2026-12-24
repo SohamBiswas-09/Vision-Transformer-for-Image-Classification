@@ -1,0 +1,35 @@
+{
+  "experiment": "patch_size",
+  "results": [
+    {
+      "patch_size": "2x2",
+      "num_patches": 256,
+      "best_val_acc": 0.7198,
+      "test_accuracy": 0.7127,
+      "macro_f1": 0.708,
+      "trainable_params": 1242442,
+      "training_time_sec": 709.17,
+      "per_image_latency_ms": 0.6911
+    },
+    {
+      "patch_size": "4x4",
+      "num_patches": 64,
+      "best_val_acc": 0.6964,
+      "test_accuracy": 0.6879,
+      "macro_f1": 0.6836,
+      "trainable_params": 1212490,
+      "training_time_sec": 253.54,
+      "per_image_latency_ms": 0.2669
+    },
+    {
+      "patch_size": "8x8",
+      "num_patches": 16,
+      "best_val_acc": 0.616,
+      "test_accuracy": 0.6044,
+      "macro_f1": 0.6011,
+      "trainable_params": 1230922,
+      "training_time_sec": 259.18,
+      "per_image_latency_ms": 0.2732
+    }
+  ]
+}

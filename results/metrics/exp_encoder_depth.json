@@ -1,0 +1,32 @@
+{
+  "experiment": "encoder_depth",
+  "results": [
+    {
+      "depth": 2,
+      "label": "2 layers",
+      "best_val_acc": 0.66,
+      "test_accuracy": 0.6468,
+      "macro_f1": 0.6415,
+      "trainable_params": 618442,
+      "training_time_sec": 244.39
+    },
+    {
+      "depth": 4,
+      "label": "4 layers",
+      "best_val_acc": 0.6972,
+      "test_accuracy": 0.6879,
+      "macro_f1": 0.6836,
+      "trainable_params": 1212490,
+      "training_time_sec": 243.06
+    },
+    {
+      "depth": 6,
+      "label": "6 layers",
+      "best_val_acc": 0.7026,
+      "test_accuracy": 0.698,
+      "macro_f1": 0.694,
+      "trainable_params": 1806538,
+      "training_time_sec": 253.38
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "experiment_name": "ablation_aug_no_aug",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "parameters": {
+    "total_params": 1212490,
+    "trainable_params": 1212490
+  },
+  "checkpoint_size_mb": 4.6527,
+  "inference_latency": {
+    "batch_latency_ms": 4.367,
+    "per_image_latency_ms": 0.2729,
+    "latency_batch_size": 16
+  },
+  "training": {
+    "epochs_ran": 10,
+    "best_epoch": 10,
+    "best_val_acc": 0.6996,
+    "best_val_loss": 1.1697,
+    "training_time_sec": 165.76
+  },
+  "test_metrics": {
+    "accuracy": 0.695,
+    "precision_macro": 0.6944,
+    "recall_macro": 0.695,
+    "macro_f1": 0.6936,
+    "per_class_accuracy": {
+      "airplane": 0.74,
+      "automobile": 0.787,
+      "bird": 0.554,
+      "cat": 0.479,
+      "deer": 0.605,
+      "dog": 0.671,
+      "frog": 0.807,
+      "horse": 0.765,
+      "ship": 0.788,
+      "truck": 0.754
+    },
+    "per_class_report": {
+      "airplane": {
+        "accuracy": 0.74,
+        "precision": 0.7034,
+        "recall": 0.74,
+        "f1": 0.7212,
+        "support": 1000
+      },
+      "automobile": {
+        "accuracy": 0.787,
+        "precision": 0.7769,
+        "recall": 0.787,
+        "f1": 0.7819,
+        "support": 1000
+      },
+      "bird": {
+        "accuracy": 0.554,
+        "precision": 0.5957,
+        "recall": 0.554,
+        "f1": 0.5741,
+        "support": 1000
+      },
+      "cat": {
+        "accuracy": 0.479,
+        "precision": 0.5264,
+        "recall": 0.479,
+        "f1": 0.5016,
+        "support": 1000
+      },
+      "deer": {
+        "accuracy": 0.605,
+        "precision": 0.7035,
+        "recall": 0.605,
+        "f1": 0.6505,
+        "support": 1000
+      },
+      "dog": {
+        "accuracy": 0.671,
+        "precision": 0.585,
+        "recall": 0.671,
+        "f1": 0.6251,
+        "support": 1000
+      },
+      "frog": {
+        "accuracy": 0.807,
+        "precision": 0.7465,
+        "recall": 0.807,
+        "f1": 0.7756,
+        "support": 1000
+      },
+      "horse": {
+        "accuracy": 0.765,
+        "precision": 0.7231,
+        "recall": 0.765,
+        "f1": 0.7434,
+        "support": 1000
+      },
+      "ship": {
+        "accuracy": 0.788,
+        "precision": 0.8251,
+        "recall": 0.788,
+        "f1": 0.8061,
+        "support": 1000
+      },
+      "truck": {
+        "accuracy": 0.754,
+        "precision": 0.7586,
+        "recall": 0.754,
+        "f1": 0.7563,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        740,
+        35,
+        46,
+        25,
+        7,
+        7,
+        14,
+        18,
+        72,
+        36
+      ],
+      [
+        40,
+        787,
+        11,
+        9,
+        3,
+        1,
+        6,
+        11,
+        20,
+        112
+      ],
+      [
+        72,
+        10,
+        554,
+        75,
+        98,
+        61,
+        74,
+        34,
+        15,
+        7
+      ],
+      [
+        20,
+        6,
+        67,
+        479,
+        33,
+        259,
+        69,
+        37,
+        11,
+        19
+      ],
+      [
+        16,
+        2,
+        95,
+        59,
+        605,
+        52,
+        58,
+        107,
+        5,
+        1
+      ],
+      [
+        17,
+        6,
+        56,
+        131,
+        31,
+        671,
+        25,
+        52,
+        4,
+        7
+      ],
+      [
+        7,
+        3,
+        49,
+        62,
+        38,
+        18,
+        807,
+        10,
+        4,
+        2
+      ],
+      [
+        24,
+        5,
+        31,
+        40,
+        38,
+        67,
+        8,
+        765,
+        6,
+        16
+      ],
+      [
+        77,
+        43,
+        14,
+        15,
+        4,
+        7,
+        7,
+        5,
+        788,
+        40
+      ],
+      [
+        39,
+        116,
+        7,
+        15,
+        3,
+        4,
+        13,
+        19,
+        30,
+        754
+      ]
+    ],
+    "loss": 1.1866
+  },
+  "metadata": {
+    "policy": "No Augmentation",
+    "augment": false,
+    "color_jitter": false
+  }
+}

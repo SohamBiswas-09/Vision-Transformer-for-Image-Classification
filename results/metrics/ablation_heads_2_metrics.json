@@ -1,0 +1,239 @@
+{
+  "experiment_name": "ablation_heads_2",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "parameters": {
+    "total_params": 1212490,
+    "trainable_params": 1212490
+  },
+  "checkpoint_size_mb": 4.6523,
+  "inference_latency": {
+    "batch_latency_ms": 4.0545,
+    "per_image_latency_ms": 0.2534,
+    "latency_batch_size": 16
+  },
+  "training": {
+    "epochs_ran": 10,
+    "best_epoch": 10,
+    "best_val_acc": 0.6854,
+    "best_val_loss": 1.1951,
+    "training_time_sec": 266.62
+  },
+  "test_metrics": {
+    "accuracy": 0.668,
+    "precision_macro": 0.6691,
+    "recall_macro": 0.668,
+    "macro_f1": 0.6635,
+    "per_class_accuracy": {
+      "airplane": 0.703,
+      "automobile": 0.827,
+      "bird": 0.512,
+      "cat": 0.399,
+      "deer": 0.517,
+      "dog": 0.67,
+      "frog": 0.813,
+      "horse": 0.723,
+      "ship": 0.784,
+      "truck": 0.732
+    },
+    "per_class_report": {
+      "airplane": {
+        "accuracy": 0.703,
+        "precision": 0.703,
+        "recall": 0.703,
+        "f1": 0.703,
+        "support": 1000
+      },
+      "automobile": {
+        "accuracy": 0.827,
+        "precision": 0.7062,
+        "recall": 0.827,
+        "f1": 0.7619,
+        "support": 1000
+      },
+      "bird": {
+        "accuracy": 0.512,
+        "precision": 0.6066,
+        "recall": 0.512,
+        "f1": 0.5553,
+        "support": 1000
+      },
+      "cat": {
+        "accuracy": 0.399,
+        "precision": 0.5162,
+        "recall": 0.399,
+        "f1": 0.4501,
+        "support": 1000
+      },
+      "deer": {
+        "accuracy": 0.517,
+        "precision": 0.7271,
+        "recall": 0.517,
+        "f1": 0.6043,
+        "support": 1000
+      },
+      "dog": {
+        "accuracy": 0.67,
+        "precision": 0.5247,
+        "recall": 0.67,
+        "f1": 0.5885,
+        "support": 1000
+      },
+      "frog": {
+        "accuracy": 0.813,
+        "precision": 0.6664,
+        "recall": 0.813,
+        "f1": 0.7324,
+        "support": 1000
+      },
+      "horse": {
+        "accuracy": 0.723,
+        "precision": 0.6959,
+        "recall": 0.723,
+        "f1": 0.7092,
+        "support": 1000
+      },
+      "ship": {
+        "accuracy": 0.784,
+        "precision": 0.8124,
+        "recall": 0.784,
+        "f1": 0.798,
+        "support": 1000
+      },
+      "truck": {
+        "accuracy": 0.732,
+        "precision": 0.732,
+        "recall": 0.732,
+        "f1": 0.732,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        703,
+        61,
+        37,
+        14,
+        6,
+        12,
+        16,
+        17,
+        81,
+        53
+      ],
+      [
+        24,
+        827,
+        3,
+        5,
+        0,
+        4,
+        8,
+        7,
+        19,
+        103
+      ],
+      [
+        90,
+        11,
+        512,
+        45,
+        72,
+        95,
+        111,
+        41,
+        14,
+        9
+      ],
+      [
+        18,
+        19,
+        54,
+        399,
+        28,
+        286,
+        124,
+        36,
+        19,
+        17
+      ],
+      [
+        19,
+        6,
+        102,
+        50,
+        517,
+        64,
+        89,
+        139,
+        11,
+        3
+      ],
+      [
+        14,
+        8,
+        50,
+        141,
+        22,
+        670,
+        33,
+        49,
+        2,
+        11
+      ],
+      [
+        9,
+        6,
+        47,
+        56,
+        22,
+        34,
+        813,
+        7,
+        3,
+        3
+      ],
+      [
+        18,
+        8,
+        29,
+        39,
+        40,
+        98,
+        12,
+        723,
+        3,
+        30
+      ],
+      [
+        76,
+        64,
+        5,
+        13,
+        2,
+        9,
+        5,
+        3,
+        784,
+        39
+      ],
+      [
+        29,
+        161,
+        5,
+        11,
+        2,
+        5,
+        9,
+        17,
+        29,
+        732
+      ]
+    ],
+    "loss": 1.2225
+  },
+  "metadata": {
+    "num_heads": 2,
+    "head_dim": 96
+  }
+}

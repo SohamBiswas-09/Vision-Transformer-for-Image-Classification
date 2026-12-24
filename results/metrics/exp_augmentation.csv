@@ -1,0 +1,4 @@
+tag,policy,final_train_acc,best_val_acc,test_accuracy,generalization_gap,macro_f1,training_time_sec
+no_aug,No Augmentation,0.769,0.6996,0.695,0.074,0.6936,165.76
+crop_flip,RandomCrop + Flip,0.6869,0.7004,0.693,-0.0061,0.69,181.42
+crop_flip_jitter,Crop + Flip + ColorJitter,0.6683,0.6964,0.6879,-0.0196,0.6836,246.98

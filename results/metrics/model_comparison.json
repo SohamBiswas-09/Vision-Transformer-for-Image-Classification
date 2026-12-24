@@ -1,0 +1,44 @@
+{
+  "experiment": "model_comparison",
+  "results": [
+    {
+      "model": "Custom CNN Baseline",
+      "test_accuracy": 0.9062,
+      "precision_macro": 0.906,
+      "recall_macro": 0.9062,
+      "macro_f1": 0.9056,
+      "best_val_acc": 0.9136,
+      "epochs_ran": 25,
+      "training_time_sec": 351.16,
+      "trainable_params": 1411786,
+      "per_image_latency_ms": 0.1072,
+      "checkpoint_size_mb": 5.4113
+    },
+    {
+      "model": "Custom ViT (From Scratch)",
+      "test_accuracy": 0.8232,
+      "precision_macro": 0.8227,
+      "recall_macro": 0.8232,
+      "macro_f1": 0.8223,
+      "best_val_acc": 0.8272,
+      "epochs_ran": 40,
+      "training_time_sec": 1007.93,
+      "trainable_params": 3195146,
+      "per_image_latency_ms": 0.4077,
+      "checkpoint_size_mb": 12.2284
+    },
+    {
+      "model": "Pretrained ViT-B/16 (Fine-Tuned)",
+      "test_accuracy": 0.966,
+      "precision_macro": 0.9669,
+      "recall_macro": 0.966,
+      "macro_f1": 0.9661,
+      "best_val_acc": 0.9694,
+      "epochs_ran": 3,
+      "training_time_sec": 1774.88,
+      "trainable_params": 85806346,
+      "per_image_latency_ms": 10.7935,
+      "checkpoint_size_mb": 327.39
+    }
+  ]
+}

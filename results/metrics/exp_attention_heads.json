@@ -1,0 +1,32 @@
+{
+  "experiment": "attention_heads",
+  "results": [
+    {
+      "num_heads": 2,
+      "head_dim": 96,
+      "label": "2 heads",
+      "best_val_acc": 0.6854,
+      "test_accuracy": 0.668,
+      "macro_f1": 0.6635,
+      "training_time_sec": 266.62
+    },
+    {
+      "num_heads": 4,
+      "head_dim": 48,
+      "label": "4 heads",
+      "best_val_acc": 0.6878,
+      "test_accuracy": 0.6815,
+      "macro_f1": 0.6776,
+      "training_time_sec": 251.41
+    },
+    {
+      "num_heads": 8,
+      "head_dim": 24,
+      "label": "8 heads",
+      "best_val_acc": 0.6962,
+      "test_accuracy": 0.6904,
+      "macro_f1": 0.6865,
+      "training_time_sec": 246.73
+    }
+  ]
+}

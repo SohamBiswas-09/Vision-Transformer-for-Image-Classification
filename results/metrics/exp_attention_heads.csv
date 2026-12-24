@@ -1,0 +1,4 @@
+num_heads,head_dim,label,best_val_acc,test_accuracy,macro_f1,training_time_sec
+2,96,2 heads,0.6854,0.668,0.6635,266.62
+4,48,4 heads,0.6878,0.6815,0.6776,251.41
+8,24,8 heads,0.6962,0.6904,0.6865,246.73

@@ -1,0 +1,4 @@
+depth,label,best_val_acc,test_accuracy,macro_f1,trainable_params,training_time_sec
+2,2 layers,0.66,0.6468,0.6415,618442,244.39
+4,4 layers,0.6972,0.6879,0.6836,1212490,243.06
+6,6 layers,0.7026,0.698,0.694,1806538,253.38

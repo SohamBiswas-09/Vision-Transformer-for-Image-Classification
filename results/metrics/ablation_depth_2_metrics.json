@@ -1,0 +1,238 @@
+{
+  "experiment_name": "ablation_depth_2",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "parameters": {
+    "total_params": 618442,
+    "trainable_params": 618442
+  },
+  "checkpoint_size_mb": 2.3745,
+  "inference_latency": {
+    "batch_latency_ms": 2.4512,
+    "per_image_latency_ms": 0.1532,
+    "latency_batch_size": 16
+  },
+  "training": {
+    "epochs_ran": 10,
+    "best_epoch": 10,
+    "best_val_acc": 0.66,
+    "best_val_loss": 1.2579,
+    "training_time_sec": 244.39
+  },
+  "test_metrics": {
+    "accuracy": 0.6468,
+    "precision_macro": 0.6473,
+    "recall_macro": 0.6468,
+    "macro_f1": 0.6415,
+    "per_class_accuracy": {
+      "airplane": 0.697,
+      "automobile": 0.802,
+      "bird": 0.487,
+      "cat": 0.365,
+      "deer": 0.506,
+      "dog": 0.669,
+      "frog": 0.773,
+      "horse": 0.728,
+      "ship": 0.714,
+      "truck": 0.727
+    },
+    "per_class_report": {
+      "airplane": {
+        "accuracy": 0.697,
+        "precision": 0.6644,
+        "recall": 0.697,
+        "f1": 0.6803,
+        "support": 1000
+      },
+      "automobile": {
+        "accuracy": 0.802,
+        "precision": 0.6814,
+        "recall": 0.802,
+        "f1": 0.7368,
+        "support": 1000
+      },
+      "bird": {
+        "accuracy": 0.487,
+        "precision": 0.5875,
+        "recall": 0.487,
+        "f1": 0.5325,
+        "support": 1000
+      },
+      "cat": {
+        "accuracy": 0.365,
+        "precision": 0.5155,
+        "recall": 0.365,
+        "f1": 0.4274,
+        "support": 1000
+      },
+      "deer": {
+        "accuracy": 0.506,
+        "precision": 0.6894,
+        "recall": 0.506,
+        "f1": 0.5836,
+        "support": 1000
+      },
+      "dog": {
+        "accuracy": 0.669,
+        "precision": 0.5218,
+        "recall": 0.669,
+        "f1": 0.5863,
+        "support": 1000
+      },
+      "frog": {
+        "accuracy": 0.773,
+        "precision": 0.6704,
+        "recall": 0.773,
+        "f1": 0.7181,
+        "support": 1000
+      },
+      "horse": {
+        "accuracy": 0.728,
+        "precision": 0.6336,
+        "recall": 0.728,
+        "f1": 0.6775,
+        "support": 1000
+      },
+      "ship": {
+        "accuracy": 0.714,
+        "precision": 0.805,
+        "recall": 0.714,
+        "f1": 0.7568,
+        "support": 1000
+      },
+      "truck": {
+        "accuracy": 0.727,
+        "precision": 0.7045,
+        "recall": 0.727,
+        "f1": 0.7156,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        697,
+        63,
+        26,
+        17,
+        12,
+        10,
+        16,
+        19,
+        81,
+        59
+      ],
+      [
+        28,
+        802,
+        7,
+        3,
+        0,
+        6,
+        12,
+        16,
+        15,
+        111
+      ],
+      [
+        87,
+        18,
+        487,
+        52,
+        76,
+        99,
+        95,
+        65,
+        12,
+        9
+      ],
+      [
+        29,
+        15,
+        74,
+        365,
+        29,
+        281,
+        121,
+        46,
+        15,
+        25
+      ],
+      [
+        21,
+        9,
+        91,
+        54,
+        506,
+        55,
+        81,
+        168,
+        14,
+        1
+      ],
+      [
+        14,
+        12,
+        51,
+        110,
+        34,
+        669,
+        34,
+        59,
+        8,
+        9
+      ],
+      [
+        10,
+        7,
+        61,
+        56,
+        34,
+        37,
+        773,
+        12,
+        5,
+        5
+      ],
+      [
+        24,
+        13,
+        16,
+        29,
+        35,
+        108,
+        11,
+        728,
+        6,
+        30
+      ],
+      [
+        109,
+        69,
+        11,
+        11,
+        6,
+        11,
+        4,
+        9,
+        714,
+        56
+      ],
+      [
+        30,
+        169,
+        5,
+        11,
+        2,
+        6,
+        6,
+        27,
+        17,
+        727
+      ]
+    ],
+    "loss": 1.2777
+  },
+  "metadata": {
+    "depth": 2
+  }
+}

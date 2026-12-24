@@ -1,0 +1,4 @@
+patch_size,num_patches,best_val_acc,test_accuracy,macro_f1,trainable_params,training_time_sec,per_image_latency_ms
+2x2,256,0.7198,0.7127,0.708,1242442,709.17,0.6911
+4x4,64,0.6964,0.6879,0.6836,1212490,253.54,0.2669
+8x8,16,0.616,0.6044,0.6011,1230922,259.18,0.2732

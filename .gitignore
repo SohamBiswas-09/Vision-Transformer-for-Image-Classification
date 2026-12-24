@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.installed.cfg
+*.egg
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Testing & linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets (never commit raw CIFAR-10 / CIFAR-100 / Tiny ImageNet files)
+data/cifar-10-batches-py/
+data/cifar-10-python.tar.gz
+data/cifar-100-python/
+data/cifar-100-python.tar.gz
+data/tiny-imagenet-200/
+data/*.zip
+data/*.tar.gz
+data/*.tar
+
+# Model checkpoints (never commit large binary weights)
+checkpoints/*.pt
+checkpoints/*.pth
+checkpoints/*.ckpt
+checkpoints/*.bin
+!checkpoints/.gitkeep
+
+# TensorBoard event files
+results/experiment_logs/tensorboard/
+runs/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.gravitas/

@@ -1,0 +1,35 @@
+{
+  "experiment": "augmentation",
+  "results": [
+    {
+      "tag": "no_aug",
+      "policy": "No Augmentation",
+      "final_train_acc": 0.769,
+      "best_val_acc": 0.6996,
+      "test_accuracy": 0.695,
+      "generalization_gap": 0.074,
+      "macro_f1": 0.6936,
+      "training_time_sec": 165.76
+    },
+    {
+      "tag": "crop_flip",
+      "policy": "RandomCrop + Flip",
+      "final_train_acc": 0.6869,
+      "best_val_acc": 0.7004,
+      "test_accuracy": 0.693,
+      "generalization_gap": -0.0061,
+      "macro_f1": 0.69,
+      "training_time_sec": 181.42
+    },
+    {
+      "tag": "crop_flip_jitter",
+      "policy": "Crop + Flip + ColorJitter",
+      "final_train_acc": 0.6683,
+      "best_val_acc": 0.6964,
+      "test_accuracy": 0.6879,
+      "generalization_gap": -0.0196,
+      "macro_f1": 0.6836,
+      "training_time_sec": 246.98
+    }
+  ]
+}

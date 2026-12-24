@@ -1,0 +1,63 @@
+seed: 42
+
+data:
+  dataset: cifar10
+  data_dir: data
+  val_split: 0.1
+  batch_size: 128
+  num_workers: 2
+
+patch_size_experiment:
+  patch_sizes: [2, 4, 8]
+  epochs: 10
+  embed_dim: 192
+  depth: 4
+  num_heads: 6
+  mlp_dim: 384
+  learning_rate: 0.0005
+  weight_decay: 0.05
+  batch_size_by_patch:
+    2: 64
+    4: 128
+    8: 128
+
+encoder_depth_experiment:
+  depths: [2, 4, 6]
+  epochs: 10
+  patch_size: 4
+  embed_dim: 192
+  num_heads: 6
+  mlp_dim: 384
+  learning_rate: 0.0005
+  weight_decay: 0.05
+
+attention_heads_experiment:
+  num_heads_list: [2, 4, 8]
+  epochs: 10
+  patch_size: 4
+  embed_dim: 192
+  depth: 4
+  mlp_dim: 384
+  learning_rate: 0.0005
+  weight_decay: 0.05
+
+augmentation_experiment:
+  epochs: 10
+  patch_size: 4
+  embed_dim: 192
+  depth: 4
+  num_heads: 6
+  mlp_dim: 384
+  learning_rate: 0.0005
+  weight_decay: 0.05
+
+pretrained_vit_experiment:
+  model_name: vit_b_16
+  weights: IMAGENET1K_V1
+  image_size: 224
+  batch_size: 16
+  grad_accum_steps: 4
+  epochs: 3
+  learning_rate: 0.0001
+  weight_decay: 0.01
+  freeze_backbone_epochs: 1
