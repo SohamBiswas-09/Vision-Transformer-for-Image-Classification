@@ -110,7 +110,9 @@ def aggregate_model_comparison() -> list[dict[str, Any]]:
     """Load saved metrics for CNN, Custom ViT, and Pretrained ViT and generate comparison table/chart."""
     models_to_compare = [
         ("Custom CNN Baseline", "results/metrics/cnn_baseline_cifar10_metrics.json"),
+        ("ResNet-18 (CIFAR-Adapted)", "results/metrics/resnet18_cifar10_metrics.json"),
         ("Custom ViT (From Scratch)", "results/metrics/vit_scratch_cifar10_metrics.json"),
+        ("Custom ViT + DropPath/Mixup/CutMix", "results/metrics/vit_regularized_cifar10_metrics.json"),
         ("Pretrained ViT-B/16 (Fine-Tuned)", "results/metrics/pretrained_vit_b16_cifar10_metrics.json"),
     ]
 

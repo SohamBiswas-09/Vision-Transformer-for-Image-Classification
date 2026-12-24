@@ -42,6 +42,7 @@ def build_model_from_config(model_cfg: dict[str, Any]):
             dropout=float(model_cfg.get("dropout", 0.1)),
             emb_dropout=float(model_cfg.get("emb_dropout", 0.1)),
             attn_dropout=float(model_cfg.get("attn_dropout", 0.0)),
+            drop_path_rate=float(model_cfg.get("drop_path_rate", 0.0)),
             projection_type=str(model_cfg.get("projection_type", "conv")),
         )
     if model_type == "pretrained_vit":
@@ -96,6 +97,8 @@ def run_training_from_config(
         scheduler=str(train_cfg.get("scheduler", "cosine")),
         warmup_epochs=int(train_cfg.get("warmup_epochs", 2)),
         label_smoothing=float(train_cfg.get("label_smoothing", 0.0)),
+        mixup_alpha=float(train_cfg.get("mixup_alpha", 0.0)),
+        cutmix_alpha=float(train_cfg.get("cutmix_alpha", 0.0)),
         early_stopping_patience=int(train_cfg.get("early_stopping_patience", 10)),
         use_amp=bool(train_cfg.get("use_amp", True)),
         grad_clip_norm=train_cfg.get("grad_clip_norm", 1.0),

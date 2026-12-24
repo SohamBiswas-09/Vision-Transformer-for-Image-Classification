@@ -36,6 +36,8 @@ class TrainingConfig:
     scheduler: str = "cosine"
     warmup_epochs: int = 2
     label_smoothing: float = 0.0
+    mixup_alpha: float = 0.0
+    cutmix_alpha: float = 0.0
     early_stopping_patience: int = 10
     use_amp: bool = True
     grad_clip_norm: float | None = 1.0
@@ -128,6 +130,42 @@ class Trainer:
             self.optimizer = _build_optimizer(self.model, self.config)
             self.scheduler = _build_scheduler(self.optimizer, self.config)
 
+    def _apply_mixup_cutmix(
+        self, images: torch.Tensor, labels: torch.Tensor
+    ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, float]:
+        """Optionally apply Mixup or CutMix regularization to a training batch."""
+        use_mixup = self.config.mixup_alpha > 0.0
+        use_cutmix = self.config.cutmix_alpha > 0.0
+        if not use_mixup and not use_cutmix:
+            return images, labels, labels, 1.0
+
+        bsz, _, h, w = images.shape
+        perm = torch.randperm(bsz, device=images.device)
+        labels_b = labels[perm]
+
+        choose_cutmix = use_cutmix and (not use_mixup or torch.rand(1).item() < 0.5)
+        if choose_cutmix:
+            alpha = self.config.cutmix_alpha
+            lam = float(torch.distributions.Beta(alpha, alpha).sample().item())
+            cut_ratio = math.sqrt(max(0.0, 1.0 - lam))
+            cut_w = int(w * cut_ratio)
+            cut_h = int(h * cut_ratio)
+            cx = int(torch.randint(0, w, (1,)).item())
+            cy = int(torch.randint(0, h, (1,)).item())
+            x1 = max(0, cx - cut_w // 2)
+            y1 = max(0, cy - cut_h // 2)
+            x2 = min(w, cx + cut_w // 2)
+            y2 = min(h, cy + cut_h // 2)
+            mixed = images.clone()
+            mixed[:, :, y1:y2, x1:x2] = images[perm, :, y1:y2, x1:x2]
+            lam = 1.0 - ((x2 - x1) * (y2 - y1) / float(w * h))
+            return mixed, labels, labels_b, lam
+
+        alpha = self.config.mixup_alpha
+        lam = float(torch.distributions.Beta(alpha, alpha).sample().item())
+        mixed = lam * images + (1.0 - lam) * images[perm]
+        return mixed, labels, labels_b, lam
+
     def _train_one_epoch(self, loader: DataLoader) -> tuple[float, float]:
         self.model.train()
         total_loss = 0.0
@@ -140,10 +178,16 @@ class Trainer:
         for step, (images, labels) in enumerate(loader, start=1):
             images = images.to(self.device, non_blocking=True)
             labels = labels.to(self.device, non_blocking=True)
+            mixed_images, labels_a, labels_b, lam = self._apply_mixup_cutmix(images, labels)
 
             with torch.amp.autocast("cuda", enabled=self.amp_enabled):
-                logits = self.model(images)
-                loss = self.criterion(logits, labels)
+                logits = self.model(mixed_images)
+                if lam < 1.0:
+                    loss = lam * self.criterion(logits, labels_a) + (1.0 - lam) * self.criterion(
+                        logits, labels_b
+                    )
+                else:
+                    loss = self.criterion(logits, labels)
                 scaled_loss = loss / accum_steps
 
             self.scaler.scale(scaled_loss).backward()

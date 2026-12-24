@@ -1,4 +1,6 @@
 model,test_accuracy,precision_macro,recall_macro,macro_f1,best_val_acc,epochs_ran,training_time_sec,trainable_params,per_image_latency_ms,checkpoint_size_mb
 Custom CNN Baseline,0.9062,0.906,0.9062,0.9056,0.9136,25,351.16,1411786,0.1072,5.4113
+ResNet-18 (CIFAR-Adapted),0.9222,0.9223,0.9222,0.9222,0.9268,25,669.76,11173962,0.3024,42.7032
 Custom ViT (From Scratch),0.8232,0.8227,0.8232,0.8223,0.8272,40,1007.93,3195146,0.4077,12.2284
+Custom ViT + DropPath/Mixup/CutMix,0.8294,0.829,0.8294,0.8278,0.8328,60,1667.79,3195146,0.4943,12.2296
 Pretrained ViT-B/16 (Fine-Tuned),0.966,0.9669,0.966,0.9661,0.9694,3,1774.88,85806346,10.7935,327.39

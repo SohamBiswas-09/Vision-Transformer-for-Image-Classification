@@ -1,0 +1,263 @@
+{
+  "experiment_name": "vit_regularized_cifar10",
+  "device": "cuda",
+  "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "parameters": {
+    "total_params": 3195146,
+    "trainable_params": 3195146
+  },
+  "checkpoint_size_mb": 12.2296,
+  "inference_latency": {
+    "batch_latency_ms": 7.9094,
+    "per_image_latency_ms": 0.4943,
+    "latency_batch_size": 16
+  },
+  "training": {
+    "epochs_ran": 60,
+    "best_epoch": 59,
+    "best_val_acc": 0.8328,
+    "best_val_loss": 0.8766,
+    "training_time_sec": 1667.79
+  },
+  "test_metrics": {
+    "accuracy": 0.8294,
+    "precision_macro": 0.829,
+    "recall_macro": 0.8294,
+    "macro_f1": 0.8278,
+    "per_class_accuracy": {
+      "airplane": 0.863,
+      "automobile": 0.935,
+      "bird": 0.774,
+      "cat": 0.623,
+      "deer": 0.757,
+      "dog": 0.79,
+      "frog": 0.89,
+      "horse": 0.883,
+      "ship": 0.904,
+      "truck": 0.875
+    },
+    "per_class_report": {
+      "airplane": {
+        "accuracy": 0.863,
+        "precision": 0.825,
+        "recall": 0.863,
+        "f1": 0.8436,
+        "support": 1000
+      },
+      "automobile": {
+        "accuracy": 0.935,
+        "precision": 0.8796,
+        "recall": 0.935,
+        "f1": 0.9064,
+        "support": 1000
+      },
+      "bird": {
+        "accuracy": 0.774,
+        "precision": 0.8054,
+        "recall": 0.774,
+        "f1": 0.7894,
+        "support": 1000
+      },
+      "cat": {
+        "accuracy": 0.623,
+        "precision": 0.7533,
+        "recall": 0.623,
+        "f1": 0.682,
+        "support": 1000
+      },
+      "deer": {
+        "accuracy": 0.757,
+        "precision": 0.8496,
+        "recall": 0.757,
+        "f1": 0.8006,
+        "support": 1000
+      },
+      "dog": {
+        "accuracy": 0.79,
+        "precision": 0.7228,
+        "recall": 0.79,
+        "f1": 0.7549,
+        "support": 1000
+      },
+      "frog": {
+        "accuracy": 0.89,
+        "precision": 0.8373,
+        "recall": 0.89,
+        "f1": 0.8628,
+        "support": 1000
+      },
+      "horse": {
+        "accuracy": 0.883,
+        "precision": 0.8222,
+        "recall": 0.883,
+        "f1": 0.8515,
+        "support": 1000
+      },
+      "ship": {
+        "accuracy": 0.904,
+        "precision": 0.9085,
+        "recall": 0.904,
+        "f1": 0.9063,
+        "support": 1000
+      },
+      "truck": {
+        "accuracy": 0.875,
+        "precision": 0.8865,
+        "recall": 0.875,
+        "f1": 0.8807,
+        "support": 1000
+      }
+    },
+    "confusion_matrix": [
+      [
+        863,
+        20,
+        19,
+        3,
+        4,
+        1,
+        10,
+        12,
+        35,
+        33
+      ],
+      [
+        7,
+        935,
+        0,
+        2,
+        0,
+        1,
+        2,
+        2,
+        8,
+        43
+      ],
+      [
+        50,
+        4,
+        774,
+        25,
+        45,
+        35,
+        37,
+        21,
+        4,
+        5
+      ],
+      [
+        15,
+        2,
+        45,
+        623,
+        16,
+        186,
+        52,
+        34,
+        16,
+        11
+      ],
+      [
+        10,
+        2,
+        53,
+        20,
+        757,
+        29,
+        45,
+        79,
+        5,
+        0
+      ],
+      [
+        13,
+        5,
+        16,
+        99,
+        26,
+        790,
+        15,
+        31,
+        3,
+        2
+      ],
+      [
+        9,
+        5,
+        27,
+        30,
+        15,
+        13,
+        890,
+        8,
+        2,
+        1
+      ],
+      [
+        17,
+        1,
+        13,
+        14,
+        26,
+        34,
+        4,
+        883,
+        4,
+        4
+      ],
+      [
+        41,
+        20,
+        8,
+        4,
+        1,
+        2,
+        7,
+        0,
+        904,
+        13
+      ],
+      [
+        21,
+        69,
+        6,
+        7,
+        1,
+        2,
+        1,
+        4,
+        14,
+        875
+      ]
+    ],
+    "loss": 0.8868
+  },
+  "metadata": {
+    "model_config": {
+      "type": "vit",
+      "image_size": 32,
+      "patch_size": 4,
+      "in_channels": 3,
+      "num_classes": 10,
+      "embed_dim": 256,
+      "depth": 6,
+      "num_heads": 8,
+      "mlp_dim": 512,
+      "dropout": 0.1,
+      "emb_dropout": 0.1,
+      "drop_path_rate": 0.1
+    },
+    "data_config": {
+      "dataset": "cifar10",
+      "data_dir": "data",
+      "val_split": 0.1,
+      "batch_size": 128,
+      "num_workers": 2,
+      "image_size": 32,
+      "augment": true,
+      "use_color_jitter": true,
+      "use_rotation": false
+    },
+    "seed": 42
+  }
+}

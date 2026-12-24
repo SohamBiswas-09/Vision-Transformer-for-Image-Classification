@@ -25,6 +25,7 @@ from src.models.pretrained_vit import PretrainedViT
 from src.models.vit import VisionTransformer
 from src.utils.config import load_config
 from src.visualization.attention_maps import extract_cls_attention_maps, upsample_attention_map
+from src.visualization.explainability import CNNGradCAM, compute_attention_rollout
 
 st.set_page_config(
     page_title="Vision Transformer (ViT) vs CNN — CIFAR-10 Lab",
@@ -248,6 +249,44 @@ def main() -> None:
                     fig.tight_layout()
                     st.pyplot(fig)
                     plt.close(fig)
+
+                    # Side-by-side CNN Grad-CAM vs ViT Attention Rollout
+                    if "Custom CNN Baseline" in models_map:
+                        st.markdown("#### Explainability Comparison: CNN Grad-CAM vs. ViT Attention Rollout")
+                        cnn_model, cnn_size, cnn_mean, cnn_std = models_map["Custom CNN Baseline"]
+                        cnn_tensor = preprocess_pil(selected_image, cnn_size, cnn_mean, cnn_std)
+                        gradcam = CNNGradCAM(cnn_model, cnn_model.features[-1].block[3])
+                        try:
+                            _, _, cam = gradcam.compute(cnn_tensor)
+                        finally:
+                            gradcam.remove_hooks()
+                        cam_up = upsample_attention_map(cam, target_size=128)
+
+                        with torch.no_grad():
+                            _, raw_attn_maps = vit_model.forward_with_attention(
+                                vit_tensor.unsqueeze(0).to(device)
+                            )
+                            rollout_grid = compute_attention_rollout(raw_attn_maps, head_fusion="mean")
+                        rollout_up = upsample_attention_map(rollout_grid, target_size=128)
+
+                        fig2, ax2 = plt.subplots(1, 3, figsize=(9, 3))
+                        ax2[0].imshow(img_vis)
+                        ax2[0].set_title("Input")
+                        ax2[0].axis("off")
+
+                        ax2[1].imshow(img_vis)
+                        ax2[1].imshow(cam_up, cmap="jet", alpha=0.5)
+                        ax2[1].set_title("CNN Grad-CAM")
+                        ax2[1].axis("off")
+
+                        ax2[2].imshow(img_vis)
+                        ax2[2].imshow(rollout_up, cmap="inferno", alpha=0.55)
+                        ax2[2].set_title("ViT Attention Rollout")
+                        ax2[2].axis("off")
+
+                        fig2.tight_layout()
+                        st.pyplot(fig2)
+                        plt.close(fig2)
 
     with tab_metrics:
         st.subheader("Held-Out CIFAR-10 Test Set Evaluation (10,000 Images)")

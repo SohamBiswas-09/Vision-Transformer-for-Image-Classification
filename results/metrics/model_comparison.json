@@ -15,6 +15,19 @@
       "checkpoint_size_mb": 5.4113
     },
     {
+      "model": "ResNet-18 (CIFAR-Adapted)",
+      "test_accuracy": 0.9222,
+      "precision_macro": 0.9223,
+      "recall_macro": 0.9222,
+      "macro_f1": 0.9222,
+      "best_val_acc": 0.9268,
+      "epochs_ran": 25,
+      "training_time_sec": 669.76,
+      "trainable_params": 11173962,
+      "per_image_latency_ms": 0.3024,
+      "checkpoint_size_mb": 42.7032
+    },
+    {
       "model": "Custom ViT (From Scratch)",
       "test_accuracy": 0.8232,
       "precision_macro": 0.8227,
@@ -26,6 +39,19 @@
       "trainable_params": 3195146,
       "per_image_latency_ms": 0.4077,
       "checkpoint_size_mb": 12.2284
+    },
+    {
+      "model": "Custom ViT + DropPath/Mixup/CutMix",
+      "test_accuracy": 0.8294,
+      "precision_macro": 0.829,
+      "recall_macro": 0.8294,
+      "macro_f1": 0.8278,
+      "best_val_acc": 0.8328,
+      "epochs_ran": 60,
+      "training_time_sec": 1667.79,
+      "trainable_params": 3195146,
+      "per_image_latency_ms": 0.4943,
+      "checkpoint_size_mb": 12.2296
     },
     {
       "model": "Pretrained ViT-B/16 (Fine-Tuned)",

@@ -13,7 +13,7 @@ This repository provides:
 - **Reproducible Training & Evaluation Framework** (`src/training/`) supporting mixed-precision (AMP), cosine learning-rate scheduling with warmup, gradient accumulation, early stopping, TensorBoard logging, and CSV/JSON experiment artifacts.
 - **Six Controlled Experiments** (`src/experiments/`) evaluating architecture comparisons, patch size, encoder depth, attention head count, data augmentation, and transfer learning.
 - **Diagnostic Attention Visualizations** (`src/visualization/attention_maps.py`) showing head-wise and layer-wise `[CLS]`-to-patch attention overlays for correctly and incorrectly classified images.
-- **Interactive Streamlit Demo** (`app/streamlit_app.py`) and **Unit Test Suite** (`tests/`, 19 tests covering CPU and CUDA).
+- **Interactive Streamlit Demo** (`app/streamlit_app.py`), **M.Tech Technical Report** (`docs/TECHNICAL_REPORT.md`), **Presentation Deck** (`docs/PRESENTATION_SLIDES.md`), and **Unit Test Suite** (`tests/`, 22 tests covering CPU, CUDA, Grad-CAM, Attention Rollout, DropPath, and Mixup/CutMix).
 
 ---
 
@@ -144,17 +144,27 @@ pytest -v
 
 All experiments below were executed on an **NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM)** using PyTorch `2.6.0+cu124` with Automatic Mixed Precision (AMP) and fixed seed `42`. All reported test metrics were computed on the strictly held-out **10,000-image CIFAR-10 test set**.
 
-### Experiments 1 & 6: Custom CNN vs. Custom ViT (From Scratch) vs. Pretrained ViT-B/16
+### Experiments 1 & 6: Custom CNN, ResNet-18, Custom ViT (From Scratch & Regularized) & Pretrained ViT-B/16
 
 | Model | Test Accuracy | Precision (Macro) | Recall (Macro) | Macro-F1 | Best Val Acc | Epochs | Train Time (s) | Trainable Params | Latency (ms/img) | Checkpoint (MB) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | **Custom CNN Baseline** | **90.62%** | 0.9060 | 0.9062 | 0.9056 | 91.36% | 25 | 351.2 | 1,411,786 | 0.11 | 5.41 |
+| **ResNet-18 (CIFAR-Adapted)** | **92.22%** | 0.9223 | 0.9222 | 0.9222 | 92.68% | 25 | 669.8 | 11,173,962 | 0.30 | 42.70 |
 | **Custom ViT (From Scratch)** | **82.32%** | 0.8227 | 0.8232 | 0.8223 | 82.72% | 40 | 1007.9 | 3,195,146 | 0.41 | 12.23 |
+| **Custom ViT + DropPath/Mixup/CutMix** | **82.94%** | 0.8290 | 0.8294 | 0.8278 | 83.28% | 60 | 1667.8 | 3,195,146 | 0.49 | 12.23 |
 | **Pretrained ViT-B/16 (Fine-Tuned)** | **96.60%** | 0.9669 | 0.9660 | 0.9661 | 96.94% | 3 | 1774.9 | 85,806,346 | 10.79 | 327.39 |
 
+#### Cross-Dataset Generalization: CIFAR-100 Benchmark (20 Epochs, 450 Train Samples/Class)
+
+| Model | Dataset | Test Accuracy | Macro-F1 | Best Val Acc | Trainable Params | Train Time (s) |
+|---|---|---:|---:|---:|---:|---:|
+| **Custom CNN Baseline** | CIFAR-100 | **62.15%** | 0.6153 | 63.26% | 1,434,916 | 260.1 |
+| **Custom ViT (From Scratch)** | CIFAR-100 | **50.12%** | 0.4936 | 50.54% | 3,218,276 | 518.5 |
+
 **Scientific Interpretation**:
-- Trained from scratch on 45,000 `32 × 32` images, the **Custom CNN Baseline (90.62%)** outperforms the **Custom ViT (82.32%)** by `+8.30%` while using `2.26×` fewer parameters and `2.87×` less training time. This directly reflects the strong locality and translation-equivariance inductive bias of convolutions on small datasets.
-- With large-scale ImageNet-1K pretraining (`ViT_B_16_Weights.IMAGENET1K_V1`), **Pretrained ViT-B/16** reaches **96.60%** test accuracy in just 3 epochs (1 frozen head warmup + 2 full fine-tuning epochs using micro-batch 16 × 4 gradient accumulation steps), outperforming both from-scratch models by `+5.98%` and `+14.28%` respectively—at the cost of `85.8M` parameters and `~100×` higher per-image inference latency (`10.79 ms` vs. `0.11 ms`).
+- Trained from scratch on 45,000 `32 × 32` images, the **Custom CNN Baseline (90.62%)** and **ResNet-18 (92.22%)** outperform the **Custom ViT (82.32%)** by `+8.30%` and `+9.90%` respectively. Adding Stochastic Depth (`DropPath=0.1`) + Mixup (`0.2`) + CutMix (`0.5`) over 60 epochs improves the from-scratch ViT to **82.94%** while lowering validation loss (`0.8766` vs. `0.8983`).
+- On **CIFAR-100** (10× fewer samples per class), the from-scratch CNN advantage widens from `+8.30%` to **`+12.03%`** (`62.15%` vs. `50.12%`), directly quantifying ViT sample-efficiency sensitivity without pretraining.
+- With large-scale ImageNet-1K pretraining (`ViT_B_16_Weights.IMAGENET1K_V1`), **Pretrained ViT-B/16** reaches **96.60%** test accuracy in just 3 epochs (1 frozen head warmup + 2 full fine-tuning epochs using micro-batch 16 × 4 gradient accumulation steps), outperforming ResNet-18 by `+4.38%` and from-scratch ViT by `+14.28%`—at the cost of `85.8M` parameters and `~100×` higher per-image inference latency (`10.79 ms` vs. `0.11 ms`).
 
 ![Model Comparison](results/figures/model_comparison.png)
 
@@ -234,6 +244,17 @@ We extract `[CLS]`-to-patch attention weights from all layers and heads of the t
 | Layer-wise Progression (Correct Samples) | Layer-wise Progression (Misclassified Samples) |
 |---|---|
 | ![Layers Correct](results/figures/attention_layers_correct.png) | ![Layers Incorrect](results/figures/attention_layers_incorrect.png) |
+
+### CNN Grad-CAM vs. ViT Attention Rollout
+
+Side-by-side comparison of gradient-weighted activation maps (`CNNGradCAM` on the final convolutional stage of `CustomCNN`) against multi-layer `Attention Rollout` (Abnar & Zuidema, 2020) across all 6 Transformer encoder blocks:
+
+![Grad-CAM vs Attention Rollout](results/figures/explainability_gradcam_vs_rollout.png)
+
+### Academic Deliverables
+
+- **Technical Report**: [docs/TECHNICAL_REPORT.md](docs/TECHNICAL_REPORT.md)
+- **Presentation Slides (Marp/Markdown)**: [docs/PRESENTATION_SLIDES.md](docs/PRESENTATION_SLIDES.md)
 
 ---
 

@@ -33,6 +33,7 @@ class VisionTransformer(nn.Module):
         dropout: float = 0.1,
         emb_dropout: float = 0.1,
         attn_dropout: float = 0.0,
+        drop_path_rate: float = 0.0,
         projection_type: str = "conv",
     ) -> None:
         super().__init__()
@@ -71,6 +72,7 @@ class VisionTransformer(nn.Module):
         self.pos_embed = nn.Parameter(torch.zeros(1, num_patches + 1, embed_dim))
         self.pos_drop = nn.Dropout(p=emb_dropout)
 
+        dpr = [x.item() for x in torch.linspace(0.0, drop_path_rate, depth)]
         self.encoder_blocks = nn.ModuleList(
             [
                 TransformerEncoderBlock(
@@ -79,8 +81,9 @@ class VisionTransformer(nn.Module):
                     mlp_dim=mlp_dim,
                     dropout=dropout,
                     attn_dropout=attn_dropout,
+                    drop_path=dpr[i],
                 )
-                for _ in range(depth)
+                for i in range(depth)
             ]
         )
 
